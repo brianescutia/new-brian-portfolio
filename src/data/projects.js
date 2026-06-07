@@ -13,7 +13,7 @@ export const projects = [
     problem:
       "UC Davis students struggle to navigate dozens of tech clubs, events, and mentors — and to figure out which career path actually fits them.",
     built:
-      "A MERN platform that analyzes quiz responses across 55 career paths, recommends clubs and mentors, and manages events with calendar integration.",
+      "A MERN platform that analyzes quiz responses to surface a student's tech niche, recommends clubs and mentors, and manages events with calendar integration.",
     stack: [
       "React",
       "Express",
@@ -23,11 +23,10 @@ export const projects = [
       "Google OAuth",
     ],
     highlights: [
-      "Analyzes quiz responses across 55 career paths to surface a student's tech niche",
-      "Parallelized 6 OpenAI API calls with Promise.all() to cut response latency",
-      "Weighted mentor matching algorithm pairs students with relevant mentors",
+      "Quiz-driven career analysis that surfaces a student's tech niche and matching clubs",
+      "Parallelized OpenAI API calls with Promise.all() to cut response latency",
+      "Weighted mentor-matching algorithm pairs students with relevant mentors",
       "MongoDB compound indexes for fast club, event, and mentor queries",
-      "Career analysis, club recommendations, event management, and calendar integration",
     ],
     signals: [
       "Frontend",
@@ -38,13 +37,12 @@ export const projects = [
       "Team Leadership",
     ],
     meta: [
-      "350+ UC Davis students",
-      "1,000+ completed assessments",
-      "Led team of 5 — PM & Backend Dev",
+      "Live at cownect.org",
+      "Led the team as PM & Backend Developer",
     ],
     links: {
       live: "https://cownect.org",
-      github: null,
+      github: "https://github.com/brianescutia/Cownect",
       caseStudy: null,
     },
   },
@@ -74,10 +72,10 @@ export const projects = [
       "Deployment",
       "Product UX",
     ],
-    meta: ["Deployed full-stack product", "Built for a real student need"],
+    meta: ["Live at honedavis.com", "Built for a real student need"],
     links: {
       live: "https://honedavis.com",
-      github: null,
+      github: "https://github.com/brianescutia/hone",
       caseStudy: null,
     },
   },
@@ -85,7 +83,7 @@ export const projects = [
     id: "freelance",
     name: "Paid Freelance Websites",
     status: "CLIENT WORK",
-    featured: true,
+    featured: false,
     blurb:
       "Paid websites and landing pages for local clients — real client-facing engineering work.",
     problem:
@@ -117,7 +115,7 @@ export const projects = [
     id: "youphoria",
     name: "Youphoria",
     status: "TEAM PROJECT",
-    featured: true,
+    featured: false,
     blurb:
       "A mental health & wellness mobile app I supported as a Technology Analyst.",
     problem:
@@ -148,7 +146,7 @@ export const projects = [
     id: "anchor",
     name: "CodeLab — Anchor",
     status: "OPEN SOURCE",
-    featured: true,
+    featured: false,
     blurb:
       "Open-source contributor to Anchor, a Python system that helps AI agents retain and retrieve information across interactions.",
     problem:
@@ -223,7 +221,7 @@ export const projects = [
     meta: ["Learning + education project — not a medical tool"],
     links: {
       live: null,
-      github: null,
+      github: "https://github.com/brianescutia/heart-disease",
       caseStudy: null,
     },
   },

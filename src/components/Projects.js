@@ -12,6 +12,10 @@ const statusClass = {
 };
 
 function ProjectLinks({ links }) {
+  // Only render a button when its link actually exists — no disabled
+  // "Coming Soon" placeholders.
+  if (!links.live && !links.github && !links.caseStudy) return null;
+
   return (
     <div className="proj-links">
       {links.live ? (
@@ -24,21 +28,13 @@ function ProjectLinks({ links }) {
         <a href={links.github} target="_blank" rel="noreferrer" className="btn btn-sm">
           <Icon name="github" size={15} /> GitHub
         </a>
-      ) : (
-        <span className="btn btn-sm btn-disabled" aria-disabled="true">
-          <Icon name="github" size={15} /> GitHub · Coming Soon
-        </span>
-      )}
+      ) : null}
 
       {links.caseStudy ? (
         <a href={links.caseStudy} target="_blank" rel="noreferrer" className="btn btn-sm">
           <Icon name="doc" size={15} /> Case Study
         </a>
-      ) : (
-        <span className="btn btn-sm btn-disabled" aria-disabled="true">
-          <Icon name="doc" size={15} /> Case Study · Coming Soon
-        </span>
-      )}
+      ) : null}
     </div>
   );
 }

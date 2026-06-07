@@ -9,6 +9,13 @@
 .eslintcache
 .cache
 /coverage
+
+# QA / browser-automation artifacts (not source)
+.playwright-mcp/
+/screenshots/
+/*-hero.png
+/hero-*.png
+/full-page.*
 .env
 .env.local
 .env.development.local

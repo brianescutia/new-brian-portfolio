@@ -1,5 +1,5 @@
 import React from "react";
-import { profile, links, heroChips } from "../data/profile";
+import { profile, heroChips, resume } from "../data/profile";
 import Icon from "./Icon";
 
 export default function Hero() {
@@ -28,12 +28,11 @@ export default function Hero() {
             View Projects <Icon name="arrow" size={16} />
           </a>
           <a
-            href={links.resume}
-            target="_blank"
-            rel="noreferrer"
+            href={resume.href}
+            {...(resume.external ? { target: "_blank", rel: "noreferrer" } : {})}
             className="btn"
           >
-            <Icon name="doc" size={16} /> View Resume
+            <Icon name={resume.icon} size={16} /> {resume.label}
           </a>
           <a href="#contact" className="btn btn-ghost">
             <Icon name="mail" size={16} /> Contact Me

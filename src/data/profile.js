@@ -16,11 +16,35 @@ export const links = {
   emailAlt: "richybrian4@gmail.com",
   github: "https://github.com/brianescutia",
   linkedin: "https://www.linkedin.com/in/brian-escutia",
-  // Put resume.pdf in public/
+  // Put resume.pdf in public/, then set resumeAvailable = true below.
   resume: "/resume.pdf",
   mailto:
     "mailto:bescutia@ucdavis.edu?subject=Portfolio%20Opportunity",
 };
+
+// Resume CTA — single source of truth.
+// Until a real resume.pdf exists in public/, every "Resume" button becomes a
+// working "Email me for resume" mailto instead of a broken /resume.pdf link.
+// TODO(brian): add public/resume.pdf, then flip resumeAvailable to true.
+const resumeAvailable = false;
+
+export const resume = resumeAvailable
+  ? {
+      available: true,
+      href: links.resume,
+      external: true,
+      icon: "doc",
+      label: "Resume",
+      shortLabel: "Resume",
+    }
+  : {
+      available: false,
+      href: "mailto:bescutia@ucdavis.edu?subject=Resume%20Request%20%E2%80%94%20Portfolio",
+      external: false,
+      icon: "mail",
+      label: "Email me for resume",
+      shortLabel: "Email résumé",
+    };
 
 // Hero credibility chips
 export const heroChips = [

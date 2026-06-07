@@ -1,5 +1,5 @@
 import React from "react";
-import { links } from "../data/profile";
+import { links, resume } from "../data/profile";
 import Icon from "./Icon";
 
 export default function Contact() {
@@ -25,8 +25,12 @@ export default function Contact() {
             <a href={links.linkedin} target="_blank" rel="noreferrer" className="btn">
               <Icon name="linkedin" size={16} /> LinkedIn
             </a>
-            <a href={links.resume} target="_blank" rel="noreferrer" className="btn">
-              <Icon name="doc" size={16} /> Resume
+            <a
+              href={resume.href}
+              {...(resume.external ? { target: "_blank", rel: "noreferrer" } : {})}
+              className="btn"
+            >
+              <Icon name={resume.icon} size={16} /> {resume.label}
             </a>
           </div>
 

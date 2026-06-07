@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { links } from "../data/profile";
+import { resume } from "../data/profile";
 
 const navItems = [
   { label: "Projects", href: "#projects" },
@@ -41,13 +41,12 @@ export default function Navbar() {
             </a>
           ))}
           <a
-            href={links.resume}
-            target="_blank"
-            rel="noreferrer"
+            href={resume.href}
+            {...(resume.external ? { target: "_blank", rel: "noreferrer" } : {})}
             className="btn btn-primary btn-sm nav-cta"
             onClick={() => setOpen(false)}
           >
-            Resume
+            {resume.shortLabel}
           </a>
         </nav>
 
