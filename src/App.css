@@ -14,8 +14,8 @@
 }
 
 .nav-scrolled {
-  background: rgba(7, 11, 21, 0.72);
-  backdrop-filter: saturate(160%) blur(14px);
+  background: var(--overlay);
+  backdrop-filter: saturate(140%) blur(14px);
   border-bottom: 1px solid var(--border);
 }
 
@@ -40,7 +40,7 @@
   height: 34px;
   border-radius: 10px;
   background: var(--grad-accent);
-  color: #08101f;
+  color: #fff;
   font-weight: 800;
   font-size: 14px;
   letter-spacing: -0.03em;
@@ -685,7 +685,7 @@
   padding: 26px 28px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: rgba(14, 22, 38, 0.5);
+  background: var(--bg-soft);
 }
 
 .leadership-title {
@@ -860,7 +860,7 @@
   border-top: 1px solid var(--border);
   padding: 36px 0 28px;
   margin-top: 40px;
-  background: rgba(7, 11, 21, 0.6);
+  background: var(--bg-soft);
 }
 
 .footer-inner {
@@ -951,7 +951,7 @@
     align-items: stretch;
     gap: 4px;
     padding: 16px 18px 22px;
-    background: rgba(7, 11, 21, 0.96);
+    background: var(--overlay-strong);
     backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border);
     transform: translateY(-12px);

@@ -1,51 +1,88 @@
 /* ============================================================
    Brian Escutia — Portfolio global theme
-   Dark navy premium / SaaS-engineering aesthetic
+   Engineered Editorial: warm paper, ink type, restrained
+   blue/violet accents + muted UC Davis gold
    ============================================================ */
 
 :root {
-  /* Surfaces */
-  --bg: #070b15;
-  --bg-soft: #0b1220;
-  --surface: #0e1626;
-  --surface-2: #121c30;
-  --surface-3: #16223a;
+  /* Surfaces — warm paper */
+  --paper: #f7f3ec;
+  --bg: var(--paper);
+  --bg-soft: #fbf8f2;
+  --surface: #ffffff;
+  --surface-2: #f1ece1;
+  --surface-3: #e8e1d3;
 
-  /* Borders */
-  --border: rgba(148, 175, 255, 0.12);
-  --border-strong: rgba(148, 175, 255, 0.22);
+  /* Translucent paper overlays (nav, footer, sticky surfaces) */
+  --overlay: rgba(251, 248, 242, 0.82);
+  --overlay-strong: rgba(251, 248, 242, 0.96);
 
-  /* Text */
-  --text: #e8edf7;
-  --text-muted: #9fb0cc;
-  --text-dim: #6f819e;
+  /* Borders — warm ink */
+  --border: rgba(33, 28, 22, 0.12);
+  --border-strong: rgba(33, 28, 22, 0.20);
 
-  /* Accents */
-  --accent: #6ea8fe;
-  --accent-2: #8b7cff;
-  --accent-3: #4fd1c5;
-  --accent-glow: rgba(110, 168, 254, 0.35);
+  /* Text — warm near-black ink */
+  --ink: #211c16;
+  --text: var(--ink);
+  --text-muted: #5b5247;
+  --text-dim: #897f70;
 
-  /* Status colors */
-  --green: #44d18a;
-  --amber: #f5c451;
-  --violet: #b794f6;
-  --cyan: #4fd1c5;
-  --rose: #f987a8;
+  /* Accents — restrained blue/violet + muted UC Davis gold */
+  --accent: #3a52c4;
+  --accent-2: #6a4fbf;
+  --accent-3: #157a73;
+  --accent-soft: rgba(58, 82, 196, 0.10);
+  --accent-glow: rgba(58, 82, 196, 0.28);
+
+  --gold: #b0832b;
+  --gold-strong: #946c1e;
+  --gold-soft: rgba(176, 131, 43, 0.14);
+
+  /* Status colors — tuned for readability on paper */
+  --green: #1f8b5b;
+  --amber: #a8780f;
+  --violet: #6a4fbf;
+  --cyan: #0e7d7d;
+  --rose: #b54678;
+
+  /* Typography */
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace;
+
+  /* Fluid type scale */
+  --fs-display: clamp(40px, 6.2vw, 68px);
+  --fs-h1: clamp(32px, 4.6vw, 52px);
+  --fs-h2: clamp(25px, 3.4vw, 36px);
+  --fs-h3: clamp(19px, 2vw, 22px);
+  --fs-lead: clamp(17px, 1.6vw, 20px);
+  --fs-body: 16px;
+  --fs-sm: 14px;
+  --fs-xs: 12.5px;
+
+  /* Spacing scale (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
 
   /* Effects */
-  --radius: 18px;
-  --radius-sm: 12px;
-  --radius-lg: 26px;
-  --shadow: 0 18px 50px -22px rgba(0, 0, 0, 0.7);
-  --shadow-glow: 0 0 0 1px var(--border-strong), 0 24px 60px -30px var(--accent-glow);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --radius-lg: 22px;
+  --shadow: 0 1px 2px rgba(33, 28, 22, 0.04), 0 12px 30px -16px rgba(33, 28, 22, 0.18);
+  --shadow-glow: 0 0 0 1px var(--border-strong), 0 18px 44px -22px rgba(33, 28, 22, 0.22);
   --maxw: 1120px;
 
   --grad-accent: linear-gradient(120deg, var(--accent), var(--accent-2));
-  --grad-text: linear-gradient(120deg, #cfe0ff 0%, #9bb8ff 50%, #b9a8ff 100%);
-
-  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace;
+  /* Ink display gradient — keeps headings readable on paper */
+  --grad-text: linear-gradient(120deg, #2a241b 0%, #4a4032 58%, var(--accent) 150%);
 }
 
 * {
@@ -68,36 +105,38 @@ body {
   overflow-x: hidden;
 }
 
-/* Ambient background glow */
+/* Warm paper atmosphere — subtle gold + blue wash at the top */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -2;
   background:
-    radial-gradient(900px 500px at 12% -8%, rgba(110, 168, 254, 0.16), transparent 60%),
-    radial-gradient(800px 520px at 88% 4%, rgba(139, 124, 255, 0.14), transparent 60%),
-    radial-gradient(700px 600px at 50% 110%, rgba(79, 209, 197, 0.08), transparent 60%);
+    radial-gradient(820px 460px at 10% -10%, rgba(176, 131, 43, 0.10), transparent 60%),
+    radial-gradient(760px 520px at 92% 0%, rgba(58, 82, 196, 0.06), transparent 60%);
   pointer-events: none;
 }
 
+/* Faint engineering grid, masked to the top */
 body::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -1;
-  background-image: linear-gradient(rgba(148, 175, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 175, 255, 0.04) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
+  background-image: linear-gradient(rgba(33, 28, 22, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(33, 28, 22, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 78% 55% at 50% 0%, #000 22%, transparent 72%);
   pointer-events: none;
 }
 
 h1, h2, h3, h4 {
   margin: 0;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  line-height: 1.12;
+  letter-spacing: -0.012em;
+  font-weight: 600;
 }
 
 p {
@@ -116,8 +155,8 @@ ul {
 }
 
 ::selection {
-  background: rgba(110, 168, 254, 0.32);
-  color: #fff;
+  background: rgba(176, 131, 43, 0.26);
+  color: var(--ink);
 }
 
 /* ---------- Layout primitives ---------- */
@@ -146,20 +185,21 @@ ul {
   font-size: 12.5px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--gold-strong);
   margin-bottom: 14px;
 }
 
 .eyebrow::before {
   content: "";
   width: 22px;
-  height: 1px;
-  background: linear-gradient(90deg, var(--accent), transparent);
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
 }
 
 .section-title {
-  font-size: clamp(26px, 4vw, 38px);
-  font-weight: 800;
+  font-size: var(--fs-h2);
+  font-weight: 600;
 }
 
 .section-sub {
@@ -195,8 +235,8 @@ ul {
 .btn-primary {
   background: var(--grad-accent);
   border-color: transparent;
-  color: #08101f;
-  font-weight: 700;
+  color: #fff;
+  font-weight: 600;
   box-shadow: 0 12px 30px -12px var(--accent-glow);
 }
 
@@ -229,7 +269,7 @@ ul {
   padding: 7px 13px;
   border-radius: 999px;
   border: 1px solid var(--border);
-  background: rgba(18, 28, 48, 0.6);
+  background: var(--surface);
   color: var(--text-muted);
   font-size: 13px;
   font-weight: 500;
@@ -239,7 +279,7 @@ ul {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--gold);
 }
 
 .pill {
@@ -248,7 +288,7 @@ ul {
   padding: 5px 11px;
   border-radius: 8px;
   border: 1px solid var(--border);
-  background: rgba(14, 22, 38, 0.8);
+  background: var(--surface-2);
   color: var(--text-muted);
   font-family: var(--font-mono);
   font-size: 12px;
