@@ -741,23 +741,23 @@
   white-space: nowrap;
 }
 
-/* Small, consistent company-logo badge in the card's top-right */
+/* Small, consistent company-logo badge in the card's top-right.
+   Logos are opaque square marks, so they fill the rounded badge edge-to-edge
+   (object-fit: cover) for an app-icon look that stays consistent across brands. */
 .exp-logo {
   flex-shrink: 0;
-  display: grid;
-  place-items: center;
   width: 42px;
   height: 42px;
   border-radius: 10px;
   border: 1px solid var(--border);
-  background: #fff;
   overflow: hidden;
+  background: #fff;
 }
 
 .exp-logo img {
-  max-width: 70%;
-  max-height: 70%;
-  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   display: block;
 }
 
