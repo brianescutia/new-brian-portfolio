@@ -50,7 +50,7 @@ export const resume = resumeAvailable
 // TODO(brian): add public/headshot.jpg, then set available: true.
 // No edits to Hero.js needed — it switches from placeholder to <img> automatically.
 export const headshot = {
-  available: false,
+  available: true,
   src: "/headshot.jpg",
   alt: "Brian Escutia — headshot",
 };
