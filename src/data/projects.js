@@ -1,6 +1,8 @@
 // Featured projects — each card reads like a mini case study.
 // status: LIVE | MVP | CLIENT WORK | OPEN SOURCE | TEAM PROJECT | COMMUNITY
-// links: set `href` to a real URL, or leave null to render a disabled "Coming Soon" button.
+// links: set `href` to a real URL, or leave null to simply omit that button.
+// Note: `problem`/`built`/`meta` are not rendered on the cards today — kept as a
+// content reserve for a future per-project case-study view.
 
 export const projects = [
   {
@@ -27,14 +29,6 @@ export const projects = [
       "Parallelized OpenAI API calls with Promise.all() to cut response latency",
       "Weighted mentor-matching algorithm pairs students with relevant mentors",
       "MongoDB compound indexes for fast club, event, and mentor queries",
-    ],
-    signals: [
-      "Frontend",
-      "Backend",
-      "Database",
-      "AI / GPT-4",
-      "Google OAuth",
-      "Team Leadership",
     ],
     meta: [
       "Live at cownect.org",
@@ -68,13 +62,6 @@ export const projects = [
       "Production deployment of a full-stack product",
       "Student-focused UX around a real housing problem",
     ],
-    signals: [
-      "Full-Stack",
-      "Auth",
-      "Database Search",
-      "Deployment",
-      "Product UX",
-    ],
     meta: ["Live at honedavis.com", "Built for a real student need"],
     shot: { src: "/projects/hone.jpg", url: "honedavis.com" },
     links: {
@@ -102,12 +89,6 @@ export const projects = [
       "Professional client communication throughout the build",
       "Practical, business-driven value rather than class demos",
     ],
-    signals: [
-      "Paid Work",
-      "Client Communication",
-      "Responsive Design",
-      "Deployment",
-    ],
     meta: ["Paid, client-facing work", "Real business outcomes"],
     links: {
       live: null,
@@ -132,12 +113,6 @@ export const projects = [
       "Debugging and optimization across frontend and backend",
       "Refactored legacy code and supported modular components",
       "Translated user feedback into actionable technical improvements",
-    ],
-    signals: [
-      "Mobile",
-      "Backend / Data",
-      "Refactoring",
-      "Product Collaboration",
     ],
     meta: ["Collaborated directly with the CTO", "Aug 2025 – Jan 2026"],
     links: {
@@ -164,12 +139,6 @@ export const projects = [
       "Feature branches, pull requests, and CI pipelines",
       "pytest, linting, pre-commit hooks, and structured code review",
     ],
-    signals: [
-      "Unit Testing",
-      "AI Infrastructure",
-      "CI / Code Quality",
-      "Open Source",
-    ],
     meta: ["Open-source contribution", "Production-style workflow"],
     links: {
       live: null,
@@ -195,7 +164,6 @@ export const projects = [
       "Maintained a fork and documented the contribution",
       "Gained monorepo and GitHub fork → branch → PR workflow experience",
     ],
-    signals: ["Open Source", "Docker / Monorepo", "PostgreSQL", "Onboarding"],
     meta: ["Open-source onboarding & contribution"],
     links: {
       live: null,
@@ -221,7 +189,6 @@ export const projects = [
       "Presented outcomes to a review panel",
       "Delivered AI presentations and workshops to students across California",
     ],
-    signals: ["AI / ML", "Teamwork", "Communication", "Education"],
     meta: ["Learning + education project — not a medical tool"],
     links: {
       live: null,

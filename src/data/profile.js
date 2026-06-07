@@ -46,16 +46,6 @@ export const resume = resumeAvailable
       shortLabel: "Email résumé",
     };
 
-// Hero credibility chips
-export const heroChips = [
-  "UC Davis CS · June 2026",
-  "Full-Stack Development",
-  "MERN + Firebase",
-  "AI/Product Engineering",
-  "Open Source Contributor",
-  "First-Gen Builder",
-];
-
 // Headshot for the hero profile card.
 // TODO(brian): add public/headshot.jpg, then set available: true.
 // No edits to Hero.js needed — it switches from placeholder to <img> automatically.
