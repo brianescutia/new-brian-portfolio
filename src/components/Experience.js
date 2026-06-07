@@ -22,8 +22,15 @@ export default function Experience() {
               </div>
               <div className="exp-content card">
                 <div className="exp-head">
-                  <h3 className="exp-company">{e.company}</h3>
-                  <span className="exp-period">{e.period}</span>
+                  <div className="exp-head-text">
+                    <h3 className="exp-company">{e.company}</h3>
+                    <span className="exp-period">{e.period}</span>
+                  </div>
+                  {e.logo ? (
+                    <span className="exp-logo">
+                      <img src={e.logo} alt={`${e.company} logo`} loading="lazy" />
+                    </span>
+                  ) : null}
                 </div>
                 <p className="exp-role">{e.role}</p>
                 <ul className="exp-points">
