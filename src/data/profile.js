@@ -55,3 +55,20 @@ export const heroChips = [
   "Open Source Contributor",
   "First-Gen Builder",
 ];
+
+// Headshot for the hero profile card.
+// TODO(brian): add public/headshot.jpg, then set available: true.
+// No edits to Hero.js needed — it switches from placeholder to <img> automatically.
+export const headshot = {
+  available: false,
+  src: "/headshot.jpg",
+  alt: "Brian Escutia — headshot",
+};
+
+// Proof badges shown on the hero profile card.
+export const heroBadges = [
+  "UC Davis CS · June 2026",
+  "AI code evaluation",
+  "Open-source contributor",
+  "Full-stack projects",
+];
