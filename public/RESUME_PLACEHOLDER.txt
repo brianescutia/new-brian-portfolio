@@ -1,0 +1,6 @@
+Place your resume here as `resume.pdf` (this exact filename, lowercase) in the public/ folder.
+
+The site links to it at /resume.pdf from the navbar, hero, and contact section.
+Once you drop in public/resume.pdf, those links will work in `npm start` and `npm run build`.
+
+You can delete this placeholder file after adding your resume.
