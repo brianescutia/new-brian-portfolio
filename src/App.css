@@ -626,6 +626,226 @@
   grid-template-columns: repeat(2, 1fr);
 }
 
+/* ---------------- Flagship project rows ---------------- */
+.flagships {
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+.flagship {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 46px;
+  align-items: center;
+}
+
+.flagship-media {
+  order: 1;
+  min-width: 0;
+}
+
+.flagship-body {
+  order: 2;
+  min-width: 0;
+}
+
+.flagship-reverse .flagship-media {
+  order: 2;
+}
+
+.flagship-reverse .flagship-body {
+  order: 1;
+}
+
+.flagship-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.flagship-name {
+  font-size: clamp(23px, 2.6vw, 29px);
+}
+
+.flagship-blurb {
+  font-size: 16px;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  max-width: 46ch;
+}
+
+.flagship .proj-highlights {
+  margin: 16px 0 20px;
+}
+
+/* ---- Browser-window frame ---- */
+.browser-link {
+  display: block;
+  border-radius: 13px;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.browser-link:hover {
+  transform: translateY(-4px);
+}
+
+.browser-frame {
+  border-radius: 13px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.browser-link:hover .browser-frame {
+  box-shadow: var(--shadow-glow);
+  border-color: var(--border-strong);
+}
+
+.browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 14px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.browser-dots {
+  display: inline-flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.browser-dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: block;
+}
+
+.browser-dots i:nth-child(1) {
+  background: #e08b80;
+}
+.browser-dots i:nth-child(2) {
+  background: #e6c079;
+}
+.browser-dots i:nth-child(3) {
+  background: #93c79a;
+}
+
+.browser-url {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-dim);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 4px 12px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.browser-viewport {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.browser-shot {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+/* ---- Compact secondary cards ---- */
+.proj-compact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.compact-card {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 22px 20px;
+  background: linear-gradient(180deg, var(--surface) 0%, var(--bg-soft) 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.compact-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+}
+
+.compact-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 9px;
+}
+
+.compact-name {
+  font-size: 17.5px;
+}
+
+.compact-blurb {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+  flex: 1;
+}
+
+.compact-stack {
+  margin: 0 0 16px;
+}
+
+.compact-card .proj-links {
+  margin-top: auto;
+  padding-top: 2px;
+}
+
+@media (max-width: 900px) {
+  .flagships {
+    gap: 44px;
+  }
+  .flagship,
+  .flagship-reverse {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .flagship-media,
+  .flagship-reverse .flagship-media {
+    order: 1;
+  }
+  .flagship-body,
+  .flagship-reverse .flagship-body {
+    order: 2;
+  }
+  .proj-compact-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .proj-compact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ---------------- Tech depth ---------------- */
 .depth-grid {
   display: grid;

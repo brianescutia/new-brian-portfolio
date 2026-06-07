@@ -39,26 +39,59 @@ function ProjectLinks({ links }) {
   );
 }
 
-function ProjectCard({ p }) {
+// Desktop browser-window frame around a project screenshot. Clickable when
+// there's a live site to open.
+function BrowserFrame({ shot, name, live }) {
+  const inner = (
+    <div className="browser-frame">
+      <div className="browser-bar">
+        <span className="browser-dots" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </span>
+        <span className="browser-url">{shot.url}</span>
+      </div>
+      <div className="browser-viewport">
+        <img
+          src={shot.src}
+          alt={`${name} — live product screenshot`}
+          className="browser-shot"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  );
+
+  return live ? (
+    <a
+      href={live}
+      target="_blank"
+      rel="noreferrer"
+      className="browser-link"
+      aria-label={`Open ${name} live site`}
+    >
+      {inner}
+    </a>
+  ) : (
+    inner
+  );
+}
+
+function FlagshipRow({ p, reverse }) {
   return (
-    <article className={`proj-card ${p.featured ? "proj-featured" : ""} reveal`} data-reveal>
-      <div className="proj-top">
-        <div className="proj-head">
-          <h3 className="proj-name">{p.name}</h3>
-          <span className={`badge ${statusClass[p.status] || ""}`}>{p.status}</span>
-        </div>
-        <p className="proj-blurb">{p.blurb}</p>
+    <article className={`flagship ${reverse ? "flagship-reverse" : ""} reveal`} data-reveal>
+      <div className="flagship-media">
+        <BrowserFrame shot={p.shot} name={p.name} live={p.links.live} />
       </div>
 
-      <div className="proj-body">
-        <div className="proj-block">
-          <span className="proj-label">Problem</span>
-          <p>{p.problem}</p>
+      <div className="flagship-body">
+        <div className="flagship-head">
+          <h3 className="flagship-name">{p.name}</h3>
+          <span className={`badge ${statusClass[p.status] || ""}`}>{p.status}</span>
         </div>
-        <div className="proj-block">
-          <span className="proj-label">What I built</span>
-          <p>{p.built}</p>
-        </div>
+
+        <p className="flagship-blurb">{p.blurb}</p>
 
         <div className="proj-stack">
           {p.stack.map((t) => (
@@ -69,7 +102,7 @@ function ProjectCard({ p }) {
         </div>
 
         <ul className="proj-highlights">
-          {p.highlights.map((h) => (
+          {p.highlights.slice(0, 4).map((h) => (
             <li key={h}>
               <Icon name="check" size={15} className="hl-check" />
               <span>{h}</span>
@@ -77,23 +110,28 @@ function ProjectCard({ p }) {
           ))}
         </ul>
 
-        <div className="proj-signals">
-          {p.signals.map((s) => (
-            <span key={s} className="signal-tag">
-              {s}
-            </span>
-          ))}
-        </div>
+        <ProjectLinks links={p.links} />
+      </div>
+    </article>
+  );
+}
 
-        {p.meta && p.meta.length > 0 ? (
-          <div className="proj-meta">
-            {p.meta.map((m) => (
-              <span key={m} className="proj-meta-item">
-                {m}
-              </span>
-            ))}
-          </div>
-        ) : null}
+function CompactCard({ p }) {
+  return (
+    <article className="compact-card reveal" data-reveal>
+      <div className="compact-head">
+        <h4 className="compact-name">{p.name}</h4>
+        <span className={`badge ${statusClass[p.status] || ""}`}>{p.status}</span>
+      </div>
+
+      <p className="compact-blurb">{p.blurb}</p>
+
+      <div className="proj-stack compact-stack">
+        {p.stack.slice(0, 5).map((t) => (
+          <span key={t} className="pill">
+            {t}
+          </span>
+        ))}
       </div>
 
       <ProjectLinks links={p.links} />
@@ -109,28 +147,28 @@ export default function Projects() {
     <section className="section" id="projects">
       <div className="container">
         <div className="section-head">
-          <span className="eyebrow">Featured Work</span>
+          <span className="eyebrow">Selected Work</span>
           <h2 className="section-title">Projects that ship, not class demos</h2>
           <p className="section-sub">
-            Live products, paid client work, and open-source contributions — each one
-            spanning frontend, backend, data, and real users.
+            Live products, paid client work, and open-source contributions — each spanning
+            frontend, backend, data, and real users.
           </p>
         </div>
 
-        <div className="proj-grid">
-          {featured.map((p) => (
-            <ProjectCard key={p.id} p={p} />
+        <div className="flagships">
+          {featured.map((p, i) => (
+            <FlagshipRow key={p.id} p={p} reverse={i % 2 === 1} />
           ))}
         </div>
 
         {more.length > 0 ? (
           <>
             <h3 className="proj-more-title reveal" data-reveal>
-              More open-source &amp; community work
+              More work — open source, client &amp; ML
             </h3>
-            <div className="proj-grid proj-grid-more">
+            <div className="proj-compact-grid">
               {more.map((p) => (
-                <ProjectCard key={p.id} p={p} />
+                <CompactCard key={p.id} p={p} />
               ))}
             </div>
           </>

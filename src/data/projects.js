@@ -40,6 +40,9 @@ export const projects = [
       "Live at cownect.org",
       "Led the team as PM & Backend Developer",
     ],
+    // Flagship screenshot — replace public/projects/cownect.jpg with a custom
+    // shot anytime; `url` is the address shown in the browser frame.
+    shot: { src: "/projects/cownect.jpg", url: "cownect.org" },
     links: {
       live: "https://cownect.org",
       github: "https://github.com/brianescutia/Cownect",
@@ -73,6 +76,7 @@ export const projects = [
       "Product UX",
     ],
     meta: ["Live at honedavis.com", "Built for a real student need"],
+    shot: { src: "/projects/hone.jpg", url: "honedavis.com" },
     links: {
       live: "https://honedavis.com",
       github: "https://github.com/brianescutia/hone",
