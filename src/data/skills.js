@@ -1,21 +1,21 @@
-// Recruiter-friendly skills matrix. Keep scannable.
+// Recruiter-friendly skills matrix. Trimmed to credible, high-signal items.
 
 export const skills = [
   {
     category: "Languages",
-    items: ["Python", "JavaScript", "TypeScript", "C", "C++", "SQL", "Swift", "R"],
+    items: ["Python", "JavaScript", "TypeScript", "C", "C++", "SQL"],
   },
   {
     category: "Frontend",
-    items: ["React", "HTML", "CSS", "Responsive UI", "Component Architecture"],
+    items: ["React", "HTML", "CSS", "Responsive UI"],
   },
   {
-    category: "Backend",
-    items: ["Node.js", "Express", "REST APIs", "Validation", "Error Handling"],
+    category: "Backend & APIs",
+    items: ["Node.js", "Express", "REST APIs"],
   },
   {
     category: "Databases & Auth",
-    items: ["MongoDB", "Firebase", "Firestore", "PostgreSQL", "Google OAuth", "JWT"],
+    items: ["MongoDB", "Firebase / Firestore", "PostgreSQL", "Google OAuth", "JWT"],
   },
   {
     category: "AI / ML",
@@ -23,22 +23,21 @@ export const skills = [
   },
   {
     category: "Testing & Quality",
-    items: ["Unit Testing", "pytest", "Linting", "Pre-commit Hooks", "Debugging", "Code Review"],
+    items: ["Unit Testing", "pytest", "Linting", "Pre-commit", "Code Review"],
   },
   {
-    category: "Cloud & Tools",
-    items: ["Git", "GitHub", "Docker", "Docker Compose", "Vercel", "Railway", "Postman", "VS Code"],
+    category: "Tooling",
+    items: ["Git", "GitHub", "Docker", "Vercel", "Railway", "Postman"],
   },
 ];
 
-// "Full-Stack Systems I've Built" — technical depth cards.
+// "How I build" — full-stack capability groups, grounded in real projects.
 export const techDepth = [
   {
     title: "Frontend",
     points: [
-      "Responsive React interfaces",
-      "Reusable components",
-      "Clean data / state flows",
+      "Responsive React interfaces with reusable components",
+      "Clean state and data flow",
       "Accessible, mobile-friendly layouts",
     ],
   },
@@ -46,64 +45,42 @@ export const techDepth = [
     title: "Backend & APIs",
     points: [
       "Node/Express REST APIs",
-      "Validation and error handling",
-      "Service-layer organization",
+      "Validation, error handling, service-layer structure",
       "Workflows for quizzes, listings, events, and recommendations",
     ],
   },
   {
-    title: "Databases",
+    title: "Databases & Auth",
     points: [
       "MongoDB models and compound indexes",
       "Firebase/Firestore schemas and security rules",
-      "PostgreSQL exposure through open-source onboarding",
-      "Indexing and data-modeling awareness",
-    ],
-  },
-  {
-    title: "Auth & Security",
-    points: [
-      "Google OAuth",
-      "Protected routes / owner-only actions",
-      "Secure environment variable handling",
-      "Safe contact and resume links",
+      "Google OAuth and protected, owner-only actions",
     ],
   },
   {
     title: "Testing & Quality",
     points: [
-      "Deterministic unit tests",
-      "pytest / linting / pre-commit exposure",
+      "Deterministic unit tests with pytest",
+      "Linting, pre-commit hooks, and code review",
       "Debugging and edge-case handling",
-      "README and documentation habits",
-    ],
-  },
-  {
-    title: "Deployment",
-    points: [
-      "Vercel / Railway where applicable",
-      "Production builds",
-      "Environment variables",
-      "Deployed live products",
     ],
   },
   {
     title: "AI / Product",
     points: [
-      "OpenAI API integration",
-      "Prompt / API orchestration",
+      "OpenAI API integration and orchestration",
       "Model evaluation through Handshake AI work",
-      "Practical AI systems instead of buzzwords",
+      "Practical AI systems over buzzwords",
     ],
   },
 ];
 
-// "How I Think Through Projects"
+// "How I think through projects" — a short problem → system → ship loop.
 export const process = [
   {
     step: "01",
     title: "Problem",
-    body: "Identify a real user pain point — students struggling to find clubs, or housing that's hard to discover and manage.",
+    body: "Start from a real user pain point — students who can't find clubs, or housing that's hard to discover and manage.",
   },
   {
     step: "02",
@@ -113,35 +90,6 @@ export const process = [
   {
     step: "03",
     title: "Ship",
-    body: "Deploy, test, collect feedback, fix edge cases, and iterate — proven across Cownect, Hone, Youphoria, and open-source testing work.",
-  },
-];
-
-// Open Source & Community section
-export const community = [
-  {
-    name: "CodeLab — Anchor",
-    tag: "Open Source",
-    note: "Deterministic unit tests for AI-agent memory normalization, in a CI / pytest / pre-commit workflow.",
-  },
-  {
-    name: "ColorStack — Oyster",
-    tag: "Open Source",
-    note: "Docker Compose monorepo onboarding and first pull request to a career-support platform.",
-  },
-  {
-    name: "AI Student Collective",
-    tag: "AI / Education",
-    note: "Team ML projects and AI workshops delivered to students across California.",
-  },
-  {
-    name: "UC Davis EOP",
-    tag: "Advocacy",
-    note: "Peer advising and ~200-attendee events supporting first-gen, low-income students.",
-  },
-  {
-    name: "UC Davis Men's Rugby",
-    tag: "Teamwork",
-    note: "Discipline and teamwork in a competitive team environment.",
+    body: "Deploy, test, collect feedback, fix edge cases, and iterate — proven across Cownect, Hone, and open-source work.",
   },
 ];

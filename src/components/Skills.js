@@ -9,15 +9,15 @@ export default function Skills() {
           <span className="eyebrow">Skills</span>
           <h2 className="section-title">Tools &amp; technologies</h2>
           <p className="section-sub">
-            Grouped for quick scanning — the stack behind the projects and experience above.
+            The stack behind the projects and experience above — grouped for quick scanning.
           </p>
         </div>
 
-        <div className="skills-grid">
+        <div className="skill-rows">
           {skills.map((group) => (
-            <div key={group.category} className="skills-card card reveal" data-reveal>
-              <h3 className="skills-category">{group.category}</h3>
-              <div className="skills-items">
+            <div key={group.category} className="skill-row reveal" data-reveal>
+              <span className="skill-cat">{group.category}</span>
+              <div className="skill-items">
                 {group.items.map((item) => (
                   <span key={item} className="pill">
                     {item}

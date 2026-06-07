@@ -36,9 +36,8 @@ export const experience = [
     role: "Technology Analyst",
     period: "Aug 2025 – Jan 2026",
     points: [
-      "Collaborated with the CTO to maintain and scale a mental-health-focused mobile application",
-      "Led debugging and optimization across frontend and backend workflows",
-      "Refactored legacy code and supported modular components using modern development practices",
+      "Worked with the CTO to maintain and scale a mental-health mobile app",
+      "Led debugging, optimization, and refactoring across frontend and backend",
       "Translated user feedback into actionable technical improvements",
     ],
   },
@@ -47,9 +46,8 @@ export const experience = [
     role: "Technical Instructor",
     period: "Jul 2025 – Aug 2025",
     points: [
-      "Taught loops, conditionals, functions, and algorithmic thinking through robotics-based coding challenges",
+      "Taught loops, conditionals, functions, and algorithmic thinking through robotics-based challenges",
       "Guided middle and high school students through debugging and hands-on problem solving",
-      "Created project-based lessons that introduced event-driven logic and structured programming",
     ],
   },
   {
@@ -57,9 +55,8 @@ export const experience = [
     role: "Peer Advising Counselor",
     period: "Jul 2023 – Present",
     points: [
-      "Support first-generation, low-income students through academic guidance, events, and wellness programming",
-      "Organize large student events averaging around 200 attendees",
-      "Manage technical and logistical issues during major EOP events",
+      "Support first-generation, low-income students through academic guidance and wellness programming",
+      "Organize and manage logistics for large student events (~200 attendees)",
     ],
   },
 ];
